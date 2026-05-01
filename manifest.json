@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Button Swapper",
+  "version": "1.0.0",
+  "description": "Replace matching buttons on a page with a custom button label.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Button Swapper",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
