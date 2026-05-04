@@ -6,7 +6,7 @@
   "permissions": ["scripting", "storage", "activeTab"],
   "host_permissions": ["<all_urls>"],
   "action": {
-    "default_title": "Button Swapper",
+    "default_title": "Chat Limit Bypass",
     "default_popup": "popup.html"
   },
   "content_scripts": [

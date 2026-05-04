@@ -5,9 +5,28 @@
 
 body {
   margin: 0;
-  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  font-family: "Jost", system-ui, -apple-system, sans-serif;
   background: #0b1220;
   color: #e8eefc;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Badge glow animation */
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 0px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
 }
 
 /* ===== CONTAINER ===== */
@@ -67,7 +86,7 @@ body {
 
 .badge.off .dot {
   background: #ef4444;
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  animation: glow-pulse-off 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
 /* ON */
@@ -78,7 +97,25 @@ body {
 
 .badge.on .dot {
   background: #2fe6a6;
-  box-shadow: 0 0 10px rgba(47, 230, 166, 0.5);
+  animation: glow-pulse-on 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes glow-pulse-off {
+  0% {
+    box-shadow: 0 0 0px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+}
+
+@keyframes glow-pulse-on {
+  0% {
+    box-shadow: 0 0 0px rgba(47, 230, 166, 0);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(47, 230, 166, 0.5);
+  }
 }
 
 /* ===== CONTENT ===== */
@@ -116,10 +153,28 @@ body {
   transform: scale(0.98);
 }
 
+.primary-button:focus {
+  outline: 2px solid #2fe6c9;
+  outline-offset: 2px;
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* ===== STATUS TEXT ===== */
 .status-message {
-  min-height: 18px;
-  font-size: 11px;
+  min-height: 20px;
+  font-size: 12px;
   color: #93a4c7;
   text-align: center;
+  transition: color 0.2s ease;
+  line-height: 1.4;
+}
+
+.status-message.error {
+  color: #ef4444;
+  font-weight: 500;
 }

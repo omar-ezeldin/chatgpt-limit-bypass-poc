@@ -1,76 +1,144 @@
 ## ChatGPT Chat Limit Bypass
 
-**Proof of Concept**
+**Proof of Concept — Educational Purposes Only**
 
-A browser extension proof-of-concept that replaces the ChatGPT send button interface for testing and experimentation.
+A browser extension that replaces the ChatGPT send button interface for testing and experimentation. Built for developers and testers who need to verify interface modifications and validate technical approaches.
+
+⚠️ **DISCLAIMER**: This extension is provided **for educational and testing purposes only**. Circumventing service limitations may violate OpenAI's Terms of Service. Use responsibly and at your own risk. Users assume full responsibility for how they use this tool.
+
+## Quick Start
+
+### Installation (Choose Your Method)
+
+#### Option 1: Download as ZIP (Easiest)
+
+1. **Go to GitHub** and open [https://github.com/omar-ezeldin/chatgpt-limit-bypass-poc](https://github.com/omar-ezeldin/chatgpt-limit-bypass-poc)
+
+2. **Download the ZIP file**
+   - Click the green **"Code"** button (top-right)
+   - Click **"Download ZIP"**
+   - Your browser will download `chatgpt-limit-bypass-poc-main.zip`
+
+3. **Extract the ZIP**
+   - Right-click the downloaded ZIP file
+   - Click **"Extract All"** (Windows) or just double-click (Mac)
+   - Remember where you saved the folder
+
+4. **Continue to "Load into Chrome"** (below)
+
+#### Option 2: Clone with Git (For Developers)
+
+```bash
+git clone https://github.com/omar-ezeldin/chatgpt-limit-bypass-poc.git
+cd chatgpt-limit-bypass-poc
+```
+
+Then continue to "Load into Chrome" (below)
+
+### Load into Chrome
+
+1. **Open Chrome Extensions page**
+   - Type `chrome://extensions/` in your address bar and press Enter
+   - Or go to **Menu** (⋮) → **More tools** → **Extensions**
+
+2. **Enable Developer Mode**
+   - Look for the toggle in the **top-right corner** labeled "Developer mode"
+   - Click it to turn it ON (it will turn blue)
+
+3. **Load the Extension**
+   - Click the blue **"Load unpacked"** button that appears
+   - Navigate to the folder you downloaded/extracted
+   - Select the folder and click **"Select Folder"**
+
+4. **Start Using**
+   - The extension icon should now appear in your toolbar (top-right)
+   - Go to ChatGPT (`https://chat.openai.com/`)
+   - Click the extension icon
+   - Click **"Toggle Bypass"** to enable or disable
+
+### Status Indicator
+
+The extension shows your current state:
+- **Red dot + "Disabled"** — Bypass is OFF
+- **Green dot + "Active"** — Bypass is ON
+
+If you see an error message (red text), the extension encountered a problem. Click "Toggle Bypass" again to retry.
 
 ## Overview
 
 This extension demonstrates a DOM-manipulation approach that targets the ChatGPT send button and inserts a replacement that remains visible while keeping the original hidden. It's intended for educational and testing purposes only.
 
-## Purpose
-
-This is a **proof of concept** implementation created for educational and testing purposes. It illustrates how browser extensions can interact with web applications through content scripts and MutationObservers.
-
 ## How It Works
 
-1. **Content Script Injection** - The extension injects a content script into pages matching the configured `content_scripts` pattern.
-2. **DOM Targeting** - Identifies the ChatGPT send button using selector `button#composer-submit-button[data-testid="send-button"]`.
-3. **Button Replacement** - Inserts a replacement button. The replacement intentionally does not use the original element's `id` or `data-testid` so it won't be hidden by observers that target the original.
-4. **Observer Pattern** - Keeps the original hidden and re-applies the replacement if the page reinserts or modifies the original button.
-5. **Enter Key Handling** - The content script listens for the Enter key and triggers the replacement (or the original) so keyboard submission still works.
-
-## Installation
-
-1. Clone or download this repository
-2. Open `chrome://extensions/` in Chrome/Chromium
-3. Enable "Developer mode" (top-right toggle)
-4. Click "Load unpacked" and select this directory
-
-## Usage
-
-1. Navigate to ChatGPT (`https://chat.openai.com/`)
-2. Click the extension icon in the toolbar
-3. Click "Activate Bypass"
-4. The interface modification will be applied to the active tab. If you change the extension code, reload the unpacked extension to apply updates.
+1. **Content Script Injection** - The extension injects a content script into all web pages.
+2. **DOM Targeting** - Identifies the ChatGPT send button using the selector `button#composer-submit-button[data-testid="send-button"]`.
+3. **Button Replacement** - Inserts a replacement button that stays visible while the original is hidden.
+4. **State Persistence** - Uses a MutationObserver to keep the original hidden and re-apply the replacement if the page modifies it.
+5. **Keyboard Support** - The Enter key still works for sending messages.
 
 ## Architecture
 
 ```
-├── manifest.json       # Extension configuration
+├── manifest.json       # Extension configuration & metadata
 ├── popup.html          # Extension popup UI
-├── popup.css           # Popup styling
-├── popup.js            # Popup logic and execution handler
-└── content.js          # Content script for DOM manipulation
+├── popup.css           # Popup styling (dark theme, responsive)
+├── popup.js            # Popup logic with error handling
+├── content.js          # Content script for DOM manipulation
+└── background.js       # (Optional) Background service worker
 ```
 
-### manifest.json
+### Key Files Explained
 
-Defines the extension metadata, permissions, and content script injection points.
+- **manifest.json** — Tells Chrome about the extension (name, version, permissions)
+- **popup.html / popup.css / popup.js** — The interface you see when you click the extension icon
+- **content.js** — Runs on ChatGPT pages and replaces the send button
+- **background.js** — Handles background tasks (if keyboard shortcuts are enabled)
 
-### popup.js & popup.html
+## Troubleshooting
 
-Provides the user interface for triggering the bypass on the active tab.
+**Extension icon doesn't appear?**
+- Make sure you're on `https://chat.openai.com/` or a compatible URL
+- Try refreshing the page (Ctrl+R or Cmd+R)
+- Check that the extension is enabled in `chrome://extensions/`
 
-### content.js
+**Bypass doesn't seem to work?**
+- Try clicking "Disable Bypass" then "Enable Bypass" again
+- If you see a red error message, read it carefully—it explains what went wrong
+- Reload the page and try again
 
-Contains the DOM manipulation logic that:
+**How do I remove the extension?**
+- Go to `chrome://extensions/`
+- Find "ChatGPT Chat Limit Bypass"
+- Click the **Remove** button
 
-- Hides the original send button and prevents it from being re-shown.
-- Inserts a visible replacement button that delegates clicks to the original control when possible.
-- Listens for the Enter key and triggers the replacement/original so keyboard submission still works.
+**How do I update the extension?**
+- Edit the files in your downloaded folder
+- Go to `chrome://extensions/`
+- Click the **Reload** icon next to the extension
 
 ## Technical Details
 
-- **API Used**: Chrome Scripting API
-- **Permissions**: `scripting`, `storage`, `activeTab`, host permissions for all URLs
-- **Target**: ChatGPT web interface
-- **Method**: Content script DOM replacement with MutationObserver for state persistence
+- **Language**: JavaScript (Vanilla, no frameworks)
+- **Chrome API**: Scripting, Storage, activeTab
+- **Permissions**: All URLs (needed to run on ChatGPT and other sites)
+- **Method**: Content script DOM manipulation with MutationObserver
+- **Design**: Dark theme, accessibility-focused (WCAG AA)
 
 ## Disclaimer
 
-This extension is provided for educational and testing purposes only. Circumventing service limitations may violate OpenAI's Terms of Service. Use responsibly; users assume full responsibility for how they use this tool.
+⚠️ **EDUCATIONAL PURPOSES ONLY**
+
+This extension is provided **for educational and testing purposes only**. It is intended to demonstrate browser extension development techniques and DOM manipulation concepts.
+
+**Important:**
+- Circumventing service limitations may violate OpenAI's Terms of Service
+- This is NOT an official tool and is NOT endorsed by OpenAI
+- Use responsibly and understand the legal implications
+- Users assume **full responsibility** for how they use this tool
+- Do not use on systems you do not own or have permission to modify
+
+**Legal Responsibility:** By using this extension, you acknowledge that you understand and accept full responsibility for any consequences, including potential violations of service terms, terms of service violations, or other legal issues.
 
 ## Status
 
-This is a proof of concept and should not be used in production environments.
+This is a **proof of concept** and should not be used in production environments. It's intended for developers and testers conducting experiments with the ChatGPT interface.

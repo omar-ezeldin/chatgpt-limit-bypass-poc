@@ -1,0 +1,44 @@
+# Impeccable skill files
+.agents/
+
+# Node & Package Management
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+npm-debug.log*
+yarn-error.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Build & Distribution
+dist/
+build/
+*.zip
+*.crx
+
+# IDE & Editor
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+
+# Logs
+logs/
+*.log
+
+# Misc
+.cache/
+.temp/
+temp/
