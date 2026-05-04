@@ -26,19 +26,8 @@ function ensureReplaced(original) {
 	original.style.display = "none";
 	original.setAttribute("aria-hidden", "true");
 
-	const existingReplacement = original.parentElement?.querySelector(
-		'[data-button-swapper-replacement="true"]',
-	);
-	if (!existingReplacement) {
-		const replacement = createReplacementButton();
-		if (replacement) original.parentNode?.insertBefore(replacement, original);
-	}
-
-	const obs = new MutationObserver(() => {
-		if (original.style.display !== "none") original.style.display = "none";
-	});
-	obs.observe(original, { attributes: true, attributeFilter: ["style"] });
-	originalObservers.set(original, obs);
+	const replacement = createReplacementButton();
+	if (replacement) original.parentNode?.insertBefore(replacement, original);
 }
 
 function start() {
@@ -53,10 +42,6 @@ function start() {
 					node.querySelectorAll &&
 						node.querySelectorAll(ORIGINAL_SELECTOR).forEach(ensureReplaced);
 				});
-			} else if (m.type === "attributes") {
-				const target = m.target;
-				if (target instanceof Element && target.matches(ORIGINAL_SELECTOR))
-					ensureReplaced(target);
 			}
 		}
 	});
@@ -65,8 +50,6 @@ function start() {
 		globalObserver.observe(document.body, {
 			childList: true,
 			subtree: true,
-			attributes: true,
-			attributeFilter: ["style"],
 		});
 	}
 
@@ -79,22 +62,15 @@ function stop() {
 		globalObserver = null;
 	}
 
-	// Remove replacements and restore originals
 	document
 		.querySelectorAll('[data-button-swapper-replacement="true"]')
 		.forEach((r) => r.remove());
 	document
 		.querySelectorAll('[data-button-swapper-processed="true"]')
 		.forEach((orig) => {
-			try {
-				orig.style.display = "";
-				orig.removeAttribute("aria-hidden");
-				delete orig.dataset.buttonSwapperProcessed;
-				const obs = originalObservers.get(orig);
-				if (obs) obs.disconnect();
-			} catch (e) {
-				/* ignore */
-			}
+			orig.style.display = "";
+			orig.removeAttribute("aria-hidden");
+			delete orig.dataset.buttonSwapperProcessed;
 		});
 }
 
