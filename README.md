@@ -1,3 +1,7 @@
+## Credits
+
+**Ahmed Abady** discovered the initial bug, and this project continues exposing and documenting it.
+
 ## ChatGPT Chat Limit Bypass
 
 **Proof of Concept — Educational Purposes Only**
@@ -59,6 +63,7 @@ Then continue to "Load into Chrome" (below)
 ### Status Indicator
 
 The extension shows your current state:
+
 - **Red dot + "Disabled"** — Bypass is OFF
 - **Green dot + "Active"** — Bypass is ON
 
@@ -97,21 +102,25 @@ This extension demonstrates a DOM-manipulation approach that targets the ChatGPT
 ## Troubleshooting
 
 **Extension icon doesn't appear?**
+
 - Make sure you're on `https://chat.openai.com/` or a compatible URL
 - Try refreshing the page (Ctrl+R or Cmd+R)
 - Check that the extension is enabled in `chrome://extensions/`
 
 **Bypass doesn't seem to work?**
+
 - Try clicking "Disable Bypass" then "Enable Bypass" again
 - If you see a red error message, read it carefully—it explains what went wrong
 - Reload the page and try again
 
 **How do I remove the extension?**
+
 - Go to `chrome://extensions/`
 - Find "ChatGPT Chat Limit Bypass"
 - Click the **Remove** button
 
 **How do I update the extension?**
+
 - Edit the files in your downloaded folder
 - Go to `chrome://extensions/`
 - Click the **Reload** icon next to the extension
@@ -131,6 +140,7 @@ This extension demonstrates a DOM-manipulation approach that targets the ChatGPT
 This extension is provided **for educational and testing purposes only**. It is intended to demonstrate browser extension development techniques and DOM manipulation concepts.
 
 **Important:**
+
 - Circumventing service limitations may violate OpenAI's Terms of Service
 - This is NOT an official tool and is NOT endorsed by OpenAI
 - Use responsibly and understand the legal implications
