@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Button Swapper",
+  "name": "ChatGPT Chat Limit Bypass",
   "version": "1.0.0",
-  "description": "Replace matching buttons on a page with a custom button label.",
-  "permissions": ["storage", "scripting"],
+  "description": "Proof-of-concept extension that replaces the ChatGPT send button to work around interface restrictions for testing.",
+  "permissions": ["scripting", "storage", "activeTab"],
   "host_permissions": ["<all_urls>"],
   "action": {
     "default_title": "Button Swapper",
