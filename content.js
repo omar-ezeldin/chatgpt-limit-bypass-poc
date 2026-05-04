@@ -4,7 +4,14 @@ const REPLACEMENT_HTML =
 	'<button aria-describedby="_r_dm_" interestfor="_r_dm_" aria-label="Send prompt (replacement)" class="composer-submit-btn composer-submit-button-color h-9 w-9" style="anchor-name: --anchor-_r_dm_;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" class="icon"><use href="/cdn/assets/sprites-core-430d4e28.svg#01bab7" fill="currentColor"></use></svg></button>';
 
 let globalObserver = null;
-const originalObservers = new WeakMap();
+
+function removeSiblingReplacements(original) {
+	const parent = original?.parentElement;
+	if (!parent) return;
+	parent
+		.querySelectorAll(':scope > [data-button-swapper-replacement="true"]')
+		.forEach((r) => r.remove());
+}
 
 function createReplacementButton() {
 	const template = document.createElement("template");
@@ -21,6 +28,10 @@ function createReplacementButton() {
 
 function ensureReplaced(original) {
 	if (!original || original.dataset?.buttonSwapperProcessed === "true") return;
+
+	// ChatGPT can re-render the send button and leave an old replacement sibling.
+	// Always clear stale replacements in this composer row before inserting a new one.
+	removeSiblingReplacements(original);
 
 	original.dataset.buttonSwapperProcessed = "true";
 	original.style.display = "none";
